@@ -1,0 +1,5 @@
+# Warning: This project is based on Python 3.8, please ensure all package versions are compatible with Python 3.8
+uvicorn==0.22.0
+fastapi==0.67.0
+python-multipart==0.0.6
+aiofiles==23.1.0

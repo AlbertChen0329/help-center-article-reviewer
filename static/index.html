@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Help Center Reviewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="topbar">
+          <div>
+            <h1>&#x1F50D; Help Center Reviewer</h1>
+            <p>Upload a file or paste article text/link directly, then generate a quality review report.</p>
+          </div>
+          <span id="health" class="status-pill">&#x23F3; Checking service</span>
+        </div>
+
+        <!-- Input Mode Tabs -->
+        <div class="input-tabs">
+          <button class="tab-btn active" data-tab="text">&#x1F4CB; Paste Text / Link</button>
+          <button class="tab-btn" data-tab="file">&#x1F4C4; Upload File</button>
+        </div>
+
+        <!-- Text Input Panel -->
+        <form id="textForm" class="input-panel">
+          <div class="textarea-wrapper">
+            <textarea id="textInput" placeholder="Paste article content or link here...&#10;&#10;Supports:&#10;• Direct article text (Markdown or plain text)&#10;• Any URL / link&#10;• Copy-paste from any source" rows="8"></textarea>
+            <div class="textarea-actions">
+              <span id="charCount" class="char-count">0 characters</span>
+              <button type="button" id="clearTextBtn" class="clear-btn" title="Clear">&#x2715; Clear</button>
+            </div>
+          </div>
+          <button id="textSubmitBtn" type="submit">&#x1F680; Run Review</button>
+        </form>
+
+        <!-- File Upload Panel -->
+        <form id="uploadForm" class="input-panel" style="display: none;">
+          <label class="dropzone" for="fileInput">
+            <span class="dropzone-title">&#x1F4C4; Choose article file</span>
+            <span id="fileName" class="dropzone-subtitle">Supports .md and .txt files (max 2 MB)</span>
+            <input id="fileInput" name="file" type="file" accept=".md,.txt,text/markdown,text/plain" required />
+          </label>
+          <button id="fileSubmitBtn" type="submit">&#x1F680; Run Review</button>
+        </form>
+
+        <!-- Status & Score -->
+        <section class="result-grid">
+          <article class="panel">
+            <h2>&#x1F4CA; Status</h2>
+            <div id="statusText" class="status-text">No review started.</div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="errorBox" class="error-box" hidden></div>
+          </article>
+
+          <article class="panel">
+            <h2>&#x1F3AF; Score</h2>
+            <div class="score-row">
+              <span id="scoreValue" class="score-value">--</span>
+              <span id="riskValue" class="risk-value">Waiting</span>
+            </div>
+            <p id="recommendation" class="muted">Paste text or upload an article to start analysis.</p>
+          </article>
+        </section>
+
+        <!-- Downloads -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>&#x1F4E5; Downloads</h2>
+            <div class="actions">
+              <a id="downloadLark" class="button-link disabled" href="#">Lark Markdown</a>
+              <a id="downloadJson" class="button-link disabled" href="#">JSON Report</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Issue Details Section (hidden until review completes) -->
+        <section id="issueDetailsSection" class="panel detail-section" hidden>
+          <h2>&#x1F4CB; Issue Details — Candidate vs Ground Truth</h2>
+          <div id="issueDetailsContent"></div>
+        </section>
+
+        <!-- SOP Links Section -->
+        <section id="sopLinksSection" class="panel detail-section" hidden>
+          <h2>&#x1F517; Matched SOP Sources</h2>
+          <div id="sopLinksContent"></div>
+        </section>
+
+        <!-- AI Revised Article Section -->
+        <section id="aiRevisedSection" class="panel detail-section" hidden>
+          <h2>&#x2728; AI Revised Article</h2>
+          <div class="ai-revised-header">
+            <span class="ai-badge">&#x1F7E2; Estimated Score: 95+</span>
+            <button type="button" id="copyRevisedBtn" class="copy-btn">&#x1F4CB; Copy Article</button>
+          </div>
+          <div id="aiRevisedContent" class="ai-revised-body"></div>
+        </section>
+
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

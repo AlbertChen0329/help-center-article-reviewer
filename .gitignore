@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.Python
+
+# Node
+node_modules/
+
+# Environment
+.env
+.env.local
+*.env
+
+# Storage / runtime
+storage/
+*.log
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Generated
+*.pyc
+__pycache__/
